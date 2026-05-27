@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payroll Management System (SPA)</title>
+    <!-- Link to our simple stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Simple Top Navigation Bar (Student Project Style) -->
+    <nav class="navbar">
+        <div class="nav-brand">Payroll System</div>
+        <ul class="nav-links">
+            <!-- Smooth jump links targeting section IDs on the same page -->
+            <li><a href="#add-employee-section">Add Employee</a></li>
+            <li><a href="#add-attendance-section">Add Attendance</a></li>
+            <li><a href="#generate-payslip-section">Generate Payslip</a></li>
+            <li><a href="#view-employees-section">View Employees</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Title Header -->
+    <header class="header-banner">
+        <h1>Employee Payroll Microservices Dashboard</h1>
+
+    </header>
+
+    <!-- Main Container to hold all the sections together -->
+    <main class="container">
+
+        <!-- SECTION 1: ADD EMPLOYEE SECTION -->
+        <section id="add-employee-section" class="card">
+            <h2>1. Add New Employee</h2>
+            <hr>
+            <form id="employeeForm">
+                <div class="form-group">
+                    <label for="empName">Employee Name:</label>
+                    <input type="text" id="empName" placeholder="Enter full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="empDesignation">Designation:</label>
+                    <input type="text" id="empDesignation" placeholder="e.g. Software Engineer" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="empSalary">Base Salary (Monthly):</label>
+                    <input type="number" id="empSalary" placeholder="e.g. 50000" min="1" required>
+                </div>
+                
+                <!-- Simple Submit Button -->
+                <button type="submit" class="btn btn-green">Add Employee</button>
+            </form>
+        </section>
+
+        <!-- SECTION 2: ADD ATTENDANCE SECTION -->
+        <section id="add-attendance-section" class="card">
+            <h2>2. Add Monthly Attendance</h2>
+            <hr>
+            <form id="attendanceForm">
+                <div class="form-group">
+                    <label for="attendanceEmpId">Employee ID (from database):</label>
+                    <input type="number" id="attendanceEmpId" placeholder="e.g. 1" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="daysPresent">Days Present (0 to 30):</label>
+                    <input type="number" id="daysPresent" placeholder="Enter days (e.g. 24)" min="0" max="30" required>
+                </div>
+                
+                <!-- Simple Submit Button -->
+                <button type="submit" class="btn btn-blue">Add Attendance</button>
+            </form>
+        </section>
+
+        <!-- SECTION 3: GENERATE PAYSLIP SECTION -->
+        <section id="generate-payslip-section" class="card">
+            <h2>3. Generate Monthly Payslip</h2>
+            <hr>
+            <form id="payslipForm">
+                <div class="form-group">
+                    <label for="payslipEmpId">Enter Employee ID:</label>
+                    <input type="number" id="payslipEmpId" placeholder="e.g. 1" min="1" required>
+                </div>
+                
+                <!-- Simple Generate Button -->
+                <button type="submit" class="btn btn-orange">Generate Payslip</button>
+            </form>
+
+            <!-- CONTAINER TO DISPLAY THE COMPUTED PAYSLIP DETAILS DYNAMICALLY -->
+            <div id="payslipResult" class="result-box" style="display: none;">
+                <h3>Computed Payslip Result</h3>
+                <table class="payslip-table">
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Details</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Employee Name:</strong></td>
+                        <td id="resName">-</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Base Monthly Salary:</strong></td>
+                        <td><span id="resBaseSalary">0.00</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Days Present (out of 30):</strong></td>
+                        <td><span id="resDaysPresent">0</span> days</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><strong>Calculated Final Salary:</strong></td>
+                        <td><strong>$<span id="resFinalSalary">0.00</span></strong></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 4: VIEW ALL EMPLOYEES SECTION (NEW REQUIREMENT) -->
+        <section id="view-employees-section" class="card">
+            <div class="section-header">
+                <h2>4. View All Employees</h2>
+                <!-- Refresh Button to reload items on demand -->
+                <button id="refreshBtn" class="btn-small">Refresh Employees</button>
+            </div>
+            <hr>
+            
+            <div class="table-container">
+                <table class="employee-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Designation</th>
+                            <th>Base Salary</th>
+                        </tr>
+                    </thead>
+                    <!-- The table body is dynamically loaded by our script.js file -->
+                    <tbody id="employeeTableBody">
+                        <tr>
+                            <td colspan="4" class="text-center">No employee records loaded. Click Refresh to load.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <!-- Link to our simple JavaScript file for logic -->
+    <script src="script.js"></script>
+</body>
+</html>

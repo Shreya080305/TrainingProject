@@ -1,0 +1,290 @@
+/* Style Sheet for Employee Payroll Microservices Project */
+
+/* 1. Global Page Reset and Font Style */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f7f6; /* Simple light grey background */
+    margin: 0;
+    padding: 0;
+    color: #333333; /* Dark grey text for readability */
+    /* Add top padding so the fixed navbar doesn't overlap our page content */
+    padding-top: 60px;
+}
+
+/* 2. Top Navigation Bar Style (Student Project SPA Style) */
+.navbar {
+    background-color: #2c3e50; /* Neat solid navy blue color */
+    position: fixed; /* Fixes navbar at the top of the browser screen */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    z-index: 1000; /* Keeps navbar on top of other content layers */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Brand name on left, links on right */
+    box-sizing: border-box;
+    padding: 0 30px;
+    border-bottom: 3px solid #34495e;
+}
+
+.nav-brand {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.nav-links {
+    list-style: none; /* Removes bullet points */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Displays menu items horizontally */
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none; /* Removes underline */
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+/* Hover state for links */
+.nav-links a:hover {
+    background-color: #34495e; /* Subtle background color shift on hover */
+}
+
+/* 3. Header Style */
+.header-banner {
+    background-color: #34495e; /* Soft slate grey banner */
+    color: #ffffff; /* White text color */
+    text-align: center;
+    padding: 30px 10px;
+    margin-bottom: 25px;
+}
+
+.header-banner h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.header-banner p {
+    margin: 8px 0 0 0;
+    font-size: 13px;
+    color: #bdc3c7; /* Light grey subtext */
+}
+
+/* 4. Main Center Container */
+.container {
+    width: 90%;
+    max-width: 650px; /* Constrain width so it looks neat and centered */
+    margin: 0 auto; /* Horizontally center the layout on the page */
+    padding-bottom: 40px;
+}
+
+/* 5. Form Card Panels */
+.card {
+    background-color: #ffffff; /* Clean white card panel background */
+    border: 1px solid #dcdcdc; /* Thin grey border */
+    border-radius: 8px; /* Slightly rounded corners */
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Soft shadow for clean look */
+    /* Add target offset for navigation jump anchor targets */
+    scroll-margin-top: 70px;
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 18px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eeeeee;
+    margin-bottom: 15px;
+}
+
+/* Header inside card sections (used for view employees title & button alignment) */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+/* 6. Forms Layout and Form Fields Grouping */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block; /* Align label on top of input fields */
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px 10px;
+    box-sizing: border-box; /* Ensures padding doesn't break input widths */
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+/* 7. Simple Button Configurations */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.btn-green {
+    background-color: #27ae60; /* Pure green color for success/addition */
+}
+
+.btn-green:hover {
+    background-color: #219653;
+}
+
+.btn-blue {
+    background-color: #2980b9; /* Solid blue for attendance action */
+}
+
+.btn-blue:hover {
+    background-color: #2471a3;
+}
+
+.btn-orange {
+    background-color: #e67e22; /* Vibrant orange for payslip generator */
+}
+
+.btn-orange:hover {
+    background-color: #d35400;
+}
+
+/* Small inline button used for refresh operations */
+.btn-small {
+    background-color: #7f8c8d;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-small:hover {
+    background-color: #95a5a6;
+}
+
+/* 8. Display Box for Final Result */
+.result-box {
+    margin-top: 20px;
+    background-color: #ebf5fb; /* Light blue info box background */
+    border-left: 5px solid #3498db; /* Thick blue left accent */
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.result-box h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #2980b9;
+    font-size: 16px;
+}
+
+/* 9. Payslip & Employee Data Table Layouts */
+.payslip-table {
+    width: 100%;
+    border-collapse: collapse; /* Merges borders */
+    font-size: 14px;
+}
+
+.payslip-table th, .payslip-table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #d6e4f0;
+}
+
+.payslip-table th {
+    background-color: #d6e4f0;
+    color: #2c3e50;
+}
+
+.highlight-row {
+    background-color: #d5f5e3; /* Soft green highlight row for final calculated salary */
+    color: #27ae60;
+}
+
+/* View Employees Data Table (NEW REQUIREMENT) */
+.table-container {
+    overflow-x: auto; /* Adds horizontal scrolling on very narrow screens */
+}
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.employee-table th, .employee-table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #dddddd;
+}
+
+.employee-table th {
+    background-color: #f2f2f2;
+    color: #333333;
+    font-weight: bold;
+}
+
+/* Alternating background rows for nice legibility */
+.employee-table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.text-center {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 15px;
+}
+
+/* 10. Footer Details */
+footer {
+    text-align: center;
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    padding: 15px;
+    font-size: 12px;
+    margin-top: 30px;
+    border-top: 4px solid #34495e;
+}
